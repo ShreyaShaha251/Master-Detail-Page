@@ -1,0 +1,125 @@
+<!-- <mvc:View 
+  controllerName="masterdetail.masterdetail.controller.View1"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:table="sap.ui.table"
+  xmlns:semantic="sap.m.semantic">
+
+  <Page id="page">
+
+   
+    <customHeader>
+      <OverflowToolbar>
+        <content>
+          <ToolbarSpacer />
+          <Title text="Order Details" />
+          <ToolbarSpacer />
+        </content>
+      </OverflowToolbar>
+    </customHeader>
+
+    <content>
+      <SplitContainer id="splitApp" initialMaster="master" initialDetail="orderDetail">
+
+        
+        <detailPages>
+          <Page id="orderDetail" title="Order Details">
+           <Table id="ordertable" items="{/Order_Details}">
+  <columns>
+     <Column><Text text="Order ID" /></Column>
+    <Column><Text text="Product ID" /></Column>
+    <Column><Text text="Unit Price" /></Column>
+    <Column><Text text="Quantity" /></Column>
+    <Column><Text text="Discount" /></Column>
+  </columns>
+  <items>
+    <ColumnListItem>
+      <cells>
+       <Text text="{OrderID}" />
+        <Text text="{ProductID}" />
+        <Text text="{UnitPrice}" />
+        <Text text="{Quantity}" />
+        <Text text="{Discount}" />
+      </cells>
+    </ColumnListItem>
+  </items>
+</Table>
+
+          </Page>
+        </detailPages>
+
+        
+        <masterPages>
+          <Page id="master" title="Order Master">
+            <List id="OrderList" items="{/Orders}" itemPress="onListPress">
+              <items>
+                <StandardListItem title="{OrderID}" description="{CustomerID}"  type="Navigation" />   
+              </items>
+            </List>
+          </Page>
+        </masterPages>
+
+      </SplitContainer>
+    </content>
+
+  </Page>
+</mvc:View> -->
+
+
+
+
+
+<!---using Expand -->
+
+
+<mvc:View
+  controllerName="masterdetail.masterdetail.controller.View1"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:table="sap.ui.table"
+  xmlns:core="sap.ui.core">
+
+  <App id="app">
+    <SplitApp id="splitApp" mode="ShowHideMode">
+
+      <!-- Master Page: List of Orders -->
+      <masterPages>
+        <Page id="master" title="Orders">
+         <List id="OrderList" items="{/Orders}" itemPress="onOrderSelect">
+        <StandardListItem title="{OrderID}" description="{CustomerID}" type="Active"/>
+        </List>
+        </Page>
+      </masterPages>
+
+      <!-- Detail Page: Filtered Order Details -->
+      <detailPages>
+        <Page id="orderDetail" title="Order Details">
+          <Table id="OrderDetailsTable" inset="false" showNoData="true">
+            <columns>
+           
+             <Column><Text text="Order ID"/></Column>
+              <Column><Text text="Product ID"/></Column>
+              <Column><Text text="Unit Price"/></Column>
+              <Column><Text text="Quantity"/></Column>
+              <Column><Text text="Discount"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="Order ID" />
+                  <Text text="{ProductID}"/>
+                  <Text text="{UnitPrice}"/>
+                  <Text text="{Quantity}"/>
+                  <Text text="{Discount}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Page>
+      </detailPages>
+
+    </SplitApp>
+  </App>
+</mvc:View>
+
+
